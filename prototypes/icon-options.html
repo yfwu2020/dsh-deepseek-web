@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek 网页版 · 图标方案</title>
+<style>
+  :root {
+    --bg: #f4f5f8;
+    --surface: #ffffff;
+    --border: #e6e7ec;
+    --text: #17181d;
+    --muted: #6f7280;
+    --faint: #9a9daa;
+    --accent: #4d6bfe;
+    --pro: #16794a;
+    --con: #a3411a;
+    --shadow: 0 1px 2px rgba(20, 22, 30, .05), 0 8px 24px -12px rgba(20, 22, 30, .18);
+    --icon: #17181d;
+  }
+  body.dark {
+    --bg: #15161a;
+    --surface: #1e2026;
+    --border: #2c2f38;
+    --text: #e9eaf0;
+    --muted: #a4a7b4;
+    --faint: #7b7f8c;
+    --icon: #e9eaf0;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -14px rgba(0, 0, 0, .7);
+  }
+  body.brand {
+    --bg: #3350e8;
+    --surface: #4d6bfe;
+    --border: #5f7bff;
+    --text: #ffffff;
+    --muted: #dfe6ff;
+    --faint: #c3cfff;
+    --icon: #ffffff;
+    --shadow: 0 10px 30px -16px rgba(0, 0, 0, .55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 48px 64px;
+    transition: background .18s ease, color .18s ease;
+  }
+  header.page {
+    max-width: 1180px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .titles { flex: 1 1 420px; }
+  .titles h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.01em; font-weight: 650; }
+  .titles p { margin: 0; color: var(--muted); font-size: 13px; max-width: 660px; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .controls span { font-size: 12px; color: var(--muted); margin-right: 2px; }
+  .controls button {
+    appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  body.brand .controls button { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.35); }
+  .controls button:hover { border-color: var(--accent); }
+  .controls button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  body.brand .controls button.on { background: #fff; border-color: #fff; color: var(--accent); }
+
+  main {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); gap: 22px;
+  }
+  article.card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card-head { display: flex; align-items: center; gap: 10px; }
+  .tag {
+    width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent); font-size: 12px; font-weight: 700;
+  }
+  body.brand .tag { background: rgba(255,255,255,.18); color: #fff; }
+  .card-head h2 { margin: 0; font-size: 16px; font-weight: 640; letter-spacing: -.005em; }
+  .pill {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
+  }
+  body.brand .pill { background: rgba(255,255,255,.18); color: #fff; }
+  .idea { margin: 0; color: var(--muted); font-size: 13px; }
+
+  .hero { display: flex; align-items: center; gap: 22px; }
+  .tile {
+    display: grid; place-items: center; background: #4d6bfe;
+    box-shadow: 0 2px 8px -2px rgba(40, 60, 190, .35);
+  }
+  body.brand .tile { box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+  .hero .icon { color: var(--icon); }
+  .hero-note { font-size: 11px; color: var(--faint); line-height: 1.5; }
+
+  .sizes {
+    display: flex; align-items: flex-end; gap: 22px; padding: 14px 16px; border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 4%, transparent); flex-wrap: wrap;
+  }
+  body.brand .sizes { background: rgba(255,255,255,.10); }
+  .size { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .size .icon { color: var(--icon); display: block; }
+  .size span { font-size: 10.5px; color: var(--faint); }
+
+  .mocks { display: flex; gap: 14px; flex-wrap: wrap; }
+  .mock {
+    display: flex; align-items: center; gap: 8px; border: 1px solid var(--border);
+    background: var(--surface); border-radius: 10px; padding: 8px 13px;
+  }
+  body.brand .mock { background: rgba(255,255,255,.08); }
+  .mock b { font-size: 13px; font-weight: 600; }
+  .mock span { font-size: 12.5px; }
+  .guide-mock { background: color-mix(in srgb, var(--text) 6%, transparent); border-color: transparent; }
+  body.brand .guide-mock { background: rgba(255,255,255,.14); }
+  .mock .icon { color: var(--icon); }
+
+  ul.notes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+  ul.notes li { position: relative; padding-left: 16px; color: var(--muted); }
+  ul.notes li::before { position: absolute; left: 0; top: 0; font-size: 11px; }
+  ul.notes li.pro::before { content: "+"; color: var(--pro); font-weight: 700; }
+  ul.notes li.con::before { content: "−"; color: var(--con); font-weight: 700; }
+
+  footer.page { max-width: 1180px; margin: 26px auto 0; color: var(--faint); font-size: 12px; }
+</style>
+</head>
+<body class="light">
+<header class="page">
+  <div class="titles">
+    <h1>DeepSeek 网页版 · 图标方案</h1>
+    <p>共同前提：鲸鱼必须是官方那条（路径直接取自 DSH 原语包的 <code>FISH_LOGO_PATH</code>），同时表达「网页版」。下面 8 个方向，每个都给了色块版、单色版、真实 UI 尺寸和取舍说明。</p>
+  </div>
+  <div class="controls">
+    <span>背景</span>
+    <button data-bg="light" class="on">浅色</button>
+    <button data-bg="dark">深色</button>
+    <button data-bg="brand">品牌蓝</button>
+  </div>
+</header>
+<main id="grid"></main>
+<footer class="page">看真实尺寸：16–26 那一排就是实际观感；面板标题栏 15px，右侧栏引导位 22/26px，插件卡片 64px 以上。</footer>
+
+<script>
+const FISH = "M22.9168 1.43018C22.6713 1.31018 22.5658 1.53918 22.4223 1.65519C22.3733 1.69269 22.3318 1.74169 22.2903 1.78669C21.9317 2.1697 21.5127 2.42121 20.9657 2.39121C20.1657 2.34621 19.4827 2.59771 18.8787 3.20973C18.7502 2.45521 18.3236 2.0047 17.6746 1.71569C17.3351 1.56568 16.9916 1.41518 16.7536 1.08867C16.5876 0.856163 16.5421 0.597155 16.4591 0.341647C16.4061 0.187643 16.3536 0.0301382 16.1761 0.00363739C15.9836 -0.0263635 15.9081 0.135141 15.8326 0.270145C15.5306 0.822162 15.4136 1.43018 15.4251 2.0462C15.4516 3.43174 16.0366 4.53527 17.1991 5.3203C17.3311 5.4103 17.3651 5.5003 17.3236 5.63181C17.2441 5.90231 17.1501 6.16482 17.0671 6.43533C17.0141 6.60784 16.9351 6.64584 16.7501 6.57033C16.1121 6.30383 15.5611 5.90931 15.074 5.4328C14.2475 4.63328 13.5 3.75075 12.568 3.05973C12.349 2.89822 12.13 2.74822 11.9034 2.60522C10.9524 1.68169 12.028 0.923165 12.277 0.833162C12.5375 0.739159 12.3675 0.41615 11.5259 0.42015C10.6844 0.42365 9.91439 0.705658 8.93286 1.08117C8.78935 1.13767 8.63835 1.17867 8.48384 1.21267C7.59332 1.04367 6.66829 1.00617 5.70226 1.11517C3.88321 1.31768 2.43016 2.1777 1.36213 3.64575C0.0790928 5.4103 -0.222916 7.41536 0.146595 9.50642C0.535106 11.7105 1.66014 13.535 3.38869 14.9616C5.18125 16.4406 7.24581 17.1657 9.60138 17.0266C11.0319 16.9441 12.6245 16.7526 14.421 15.2321C14.874 15.4576 15.3496 15.5476 16.1381 15.6151C16.7456 15.6716 17.3306 15.5851 17.7836 15.4911C18.4931 15.3411 18.4441 14.6841 18.1876 14.5636C16.1081 13.595 16.5646 13.9891 16.1496 13.67C17.2061 12.42 18.8202 10.1979 19.3182 7.17235C19.3672 6.83834 19.4297 6.36783 19.4222 6.09732C19.4182 5.93231 19.4562 5.86831 19.6447 5.84931C20.1657 5.78931 20.6712 5.64681 21.1357 5.3913C22.4833 4.65528 23.0268 3.44624 23.1548 1.9972C23.1738 1.77569 23.1508 1.54668 22.9168 1.43018ZM11.1749 14.4736C9.15936 12.889 8.18184 12.3675 7.77832 12.39C7.40081 12.4125 7.46881 12.8445 7.55182 13.126C7.63882 13.404 7.75182 13.5955 7.91033 13.8396C8.01983 14.0011 8.09533 14.2411 7.80083 14.4216C7.15181 14.8231 6.02327 14.2866 5.97027 14.2601C4.65673 13.4865 3.5587 12.4655 2.78467 11.069C2.03715 9.72493 1.60314 8.28289 1.53164 6.74384C1.51264 6.37233 1.62214 6.24082 1.99215 6.17332C2.47916 6.08332 2.98118 6.06432 3.46769 6.13582C5.52476 6.43633 7.27581 7.35586 8.74385 8.8129C9.58188 9.64243 10.2159 10.634 10.8689 11.6025C11.5634 12.631 12.3105 13.611 13.262 14.4146C13.598 14.6961 13.866 14.9101 14.1225 15.0681C13.349 15.1546 12.058 15.1731 11.1749 14.4746L11.1749 14.4736ZM12.141 8.25988C12.141 8.09488 12.273 7.96338 12.439 7.96338C12.4765 7.96338 12.5105 7.97088 12.541 7.98188C12.5825 7.99688 12.6205 8.01938 12.6505 8.05338C12.7035 8.10588 12.7335 8.18088 12.7335 8.25988C12.7335 8.42489 12.6015 8.55639 12.4355 8.55639C12.2695 8.55639 12.141 8.42489 12.141 8.25988ZM15.1415 9.79893C14.949 9.87793 14.7565 9.94544 14.5715 9.95294C14.2845 9.96794 13.9715 9.85143 13.8015 9.70893C13.5375 9.48742 13.3485 9.36342 13.2695 8.97691C13.2355 8.8119 13.2545 8.55639 13.2845 8.40989C13.3525 8.09438 13.277 7.89187 13.0545 7.70787C12.8735 7.55786 12.643 7.51636 12.39 7.51636C12.2955 7.51636 12.209 7.47486 12.1445 7.44136C12.039 7.38886 11.9519 7.25735 12.035 7.09585C12.0615 7.04335 12.19 6.91584 12.22 6.89334C12.5635 6.69784 12.9595 6.76184 13.326 6.90834C13.6655 7.04735 13.9225 7.30236 14.292 7.66287C14.6695 8.09838 14.7375 8.21838 14.9525 8.54539C15.1225 8.8009 15.277 9.06341 15.3831 9.36392C15.4471 9.55142 15.3641 9.70493 15.1415 9.79893Z";
+const BOX = { w: 23.16, h: 17.04 };
+const n2 = (v) => (Math.round(v * 100) / 100).toString();
+
+function whale(x, y, h, color) {
+  const s = h / BOX.h;
+  return `<g transform="translate(${n2(x)} ${n2(y)}) scale(${s.toFixed(4)})"><path d="${FISH}" fill="${color || 'currentColor'}"/></g>`;
+}
+function whaleCentered(y, h, color) {
+  const s = h / BOX.h;
+  return whale((64 - BOX.w * s) / 2, y, h, color);
+}
+function cutWhaleCentered(y, h, grow) {
+  const s = (h / BOX.h) * (grow || 1.12);
+  const height = 17.04 * s;
+  const width = 23.16 * s;
+  return whale((64 - width) / 2, y + (h - height) / 2, h * (grow || 1.12), '#000');
+}
+function dots(y, xs, r) {
+  return `<g fill="currentColor">${xs.map((x) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+}
+function globe(cx, cy, r, weight) {
+  const w = weight || 2.6;
+  return `<g fill="none" stroke="currentColor" stroke-width="${w}">
+    <circle cx="${cx}" cy="${cy}" r="${r}"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="${n2(r * 0.46)}" ry="${r}"/>
+    <path d="M${cx - r} ${cy}H${cx + r}"/>
+  </g>`;
+}
+const CURSOR = 'M0 0V13.6L3.6 10.4L6 15.6L8.8 14.3L6.4 9.2L11.2 8.9Z';
+
+const CONCEPTS = [
+  {
+    id: 'A', name: '窗口鲸',
+    idea: '官方鲸鱼放进浏览器窗口：窗口=网页，鲸鱼=DeepSeek。',
+    pros: ['两个语义同时成立，和 DSH 自带「网页」标签同一套视觉语言', '色块版与单色版共用一套几何'],
+    cons: ['窗口框架感偏强，鲸鱼只占内容区', '小尺寸要靠紧凑版（去标题栏、放大鲸鱼）'],
+    build() {
+      return { body: `
+        <rect x="8" y="10.5" width="48" height="43" rx="6.5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M8 21H56" fill="none" stroke="currentColor" stroke-width="3"/>
+        ${dots(15.75, [14.4, 19.8, 25.2], 1.75)}
+        ${whaleCentered(23.5, 27)}` };
+    },
+  },
+  {
+    id: 'B', name: '鲸 + 地球徽章',
+    idea: '鲸鱼放到最大，右下角一枚地球表示「互联网 / 网页」。',
+    pros: ['鲸鱼主体最大，品牌识别最强', '地球是最没有歧义的 web 符号，两处语义互补'],
+    cons: ['要挖空（mask）保证地球不和鲸鱼糊在一起', '16px 时地球只剩一个小圈'],
+    build(uid) {
+      return {
+        defs: `<mask id="m-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <rect width="64" height="64" fill="#fff"/><circle cx="51.5" cy="49.5" r="9.6" fill="#000"/>
+        </mask>`,
+        body: `<g mask="url(#m-${uid})">${whaleCentered(10, 36)}</g>${globe(51.5, 49.5, 7.6, 2.8)}`,
+      };
+    },
+  },
+  {
+    id: 'C', name: '窗口 + 地址栏',
+    idea: '用一根地址栏横条代替三个圆点，读起来更像「网页」而不是「窗口」。',
+    pros: ['地址栏是浏览器最强的符号，指向明确', '比圆点克制，不抢鲸鱼的注意力'],
+    cons: ['小尺寸时地址栏退化成一条短线', '仍然要占掉一圈边框'],
+    build() {
+      return { body: `
+        <rect x="8" y="10" width="48" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="14" y="15" width="30" height="6.6" rx="3.3" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        ${whaleCentered(25.5, 24.5)}` };
+    },
+  },
+  {
+    id: 'D', name: '标签页 + 页面',
+    idea: '顶部一个浏览器标签，鲸鱼在页面里：直接说「网页版 / 新标签页」。',
+    pros: ['「网页」语义强，和右侧栏标签页的场景天然呼应', '色块版很好看，有产品感'],
+    cons: ['标签轮廓在小尺寸会糊成一块', '结构最复杂，单色版要小心处理'],
+    build(uid) {
+      return {
+        defs: `<mask id="m-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <rect width="64" height="64" fill="#fff"/><rect x="14" y="15" width="20" height="6" fill="#000"/>
+        </mask>`,
+        body: `
+        <g mask="url(#m-${uid})">
+          <rect x="8" y="17" width="48" height="37" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
+        </g>
+        <path d="M14 18V14.5A4.5 4.5 0 0 1 18.5 10H29.5A4.5 4.5 0 0 1 34 14.5V18"
+          fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        ${whaleCentered(24, 22)}`,
+      };
+    },
+  },
+  {
+    id: 'E', name: '鲸 + 指针',
+    idea: '右下角一枚鼠标指针，暗示「点一下就能用网页」。',
+    pros: ['鲸鱼保持完整、占主体', '指针带「可点 / 立即可用」的直觉'],
+    cons: ['指针语义是「交互」，不是「网页」，要靠文案补', '小尺寸指针容易糊成一个小三角'],
+    build(uid) {
+      const cut = `<g transform="translate(46 40) scale(1.3)"><path d="${CURSOR}" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/></g>`;
+      return {
+        defs: `<mask id="m-${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <rect width="64" height="64" fill="#fff"/>${cut}
+        </mask>`,
+        body: `
+        <g mask="url(#m-${uid})">${whaleCentered(8, 34)}</g>
+        <g transform="translate(46 40) scale(1.3)"><path d="${CURSOR}" fill="currentColor" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"/></g>`,
+      };
+    },
+  },
+  {
+    id: 'F', name: '地球容器',
+    idea: '鲸鱼住在一颗地球里：经纬线表示网络 / 全球。',
+    pros: ['「web / 全球」语义最直白', '圆形外轮廓在小尺寸也立得住'],
+    cons: ['线条最多，16px 下经纬线会和鲸鱼打架', '和官方标识的方形气质不太一致'],
+    build() {
+      return { body: `
+        <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/>
+        <ellipse cx="32" cy="32" rx="11.5" ry="26" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M6 32H19M45 32H58" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        ${whaleCentered(23.5, 17)}` };
+    },
+  },
+  {
+    id: 'G', name: '鲸 + 地址栏（下置）', tag: '已选',
+    idea: '像一页网页：上面是内容（鲸鱼），下面是地址栏。',
+    pros: ['结构最简洁的「网页」表达：内容 + 地址栏', '鲸鱼完整、留白舒服，小尺寸也干净'],
+    cons: ['地址栏在小尺寸会读成一条下划线', '没有窗口边界，「网页」靠那条胶囊撑'],
+    build() {
+      return { body: `
+        ${whaleCentered(3.5, 42)}
+        <rect x="3.5" y="49.5" width="57" height="10.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="11" cy="54.75" r="1.75" fill="currentColor"/>` };
+    },
+  },
+  {
+    id: 'H', name: '工具条 + 鲸（上置）',
+    idea: '鲸鱼头顶一条浏览器工具条（含三个圆点），像把浏览器戴在头上。',
+    pros: ['比整圈窗口轻，鲸鱼可以放大', '工具条 + 圆点在 22px 仍可辨认'],
+    cons: ['没有页面边框，「网页」靠这一条横条支撑', '和 A 有点像，取舍差异不算大'],
+    build() {
+      return { body: `
+        <rect x="12" y="11" width="40" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.8"/>
+        ${dots(15.5, [18, 23.5, 29], 1.5)}
+        ${whaleCentered(21, 31)}` };
+    },
+  },
+];
+
+let uidSeq = 0;
+function parts(concept) {
+  const uid = 'u' + (++uidSeq);
+  const out = concept.build(uid) || {};
+  return { uid, defs: out.defs || '', body: out.body || '' };
+}
+function icon(concept, size) {
+  const p = parts(concept);
+  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+    ${p.defs ? `<defs>${p.defs}</defs>` : ''}${p.body}</svg>`;
+}
+function tile(concept, size) {
+  const p = parts(concept);
+  const radius = ((size * 14) / 64).toFixed(1);
+  return `<div class="tile" style="width:${size}px;height:${size}px;border-radius:${radius}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 64 64" style="color:#fff" aria-hidden="true">
+      ${p.defs ? `<defs>${p.defs}</defs>` : ''}${p.body}</svg></div>`;
+}
+function card(c) {
+  const sizes = [64, 40, 32, 22, 16];
+  return `<article class="card">
+    <div class="card-head"><span class="tag">${c.id}</span><h2>${c.name}</h2>${c.tag ? `<span class="pill">${c.tag}</span>` : ''}</div>
+    <p class="idea">${c.idea}</p>
+    <div class="hero">
+      ${tile(c, 104)}
+      ${icon(c, 104)}
+      <div class="hero-note">插件卡片<br>单色标识</div>
+    </div>
+    <div class="sizes">
+      ${sizes.map((s) => `<div class="size">${icon(c, s)}<span>${s}px</span></div>`).join('')}
+    </div>
+    <div class="mocks">
+      <div class="mock">${icon(c, 15)}<b>DeepSeek 网页版</b></div>
+      <div class="mock guide-mock">${icon(c, 26)}<span>DeepSeek 网页版</span></div>
+    </div>
+    <ul class="notes">
+      ${c.pros.map((t) => `<li class="pro">${t}</li>`).join('')}
+      ${c.cons.map((t) => `<li class="con">${t}</li>`).join('')}
+    </ul>
+  </article>`;
+}
+document.getElementById('grid').innerHTML = CONCEPTS.map(card).join('');
+const initial = new URLSearchParams(location.search).get('bg');
+if (initial && ['light', 'dark', 'brand'].includes(initial)) {
+  document.body.className = initial;
+  document.querySelectorAll('.controls button').forEach((b) => b.classList.toggle('on', b.dataset.bg === initial));
+}
+document.querySelectorAll('.controls button').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.controls button').forEach((b) => b.classList.remove('on'));
+    button.classList.add('on');
+    document.body.className = button.dataset.bg;
+  });
+});
+</script>
+</body>
+</html>
