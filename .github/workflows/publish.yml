@@ -85,6 +85,12 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') && steps.check.outputs.already == 'false'
         run: npm publish --access public --provenance
 
+      # 临时诊断：失败时把 npm 的 OIDC 交换细节打出来（定位完就删）。
+      - name: 发布诊断日志
+        if: always()
+        run: |
+          grep -iE "oidc|404|403|authToken|trust" "$HOME"/.npm/_logs/*-debug-0.log 2>/dev/null | tail -25 || true
+
       # 打 npm 包（与刚发布的同一份产物），作为 Release 附件
       - name: 打包（Release 附件）
         if: startsWith(github.ref, 'refs/tags/')
