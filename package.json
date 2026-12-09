@@ -1,6 +1,6 @@
 {
   "name": "@yfwu2020/dsh-deepseek-web",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "DSH 内嵌 DeepSeek 网页版：右侧栏标签页 / 左栏面板 / 独立浮窗，手机号登录后直接聊天",
   "type": "module",
   "main": "./index.js",
