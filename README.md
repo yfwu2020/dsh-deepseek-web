@@ -76,7 +76,10 @@ localStorage.setItem('dsh-deepseek-web:auto-open', 'off')
    `chat_sessions/<id>.json`），`POST api/deepseek-chat-import/archive?workspaceId=…`。
 4. 官方 `@deepseek-ai/dsh-deepseek-chat-import` 负责写入、附件、标题、投影缓存；完成后本插件刷新会话列表。
 
-工作区表由宿主半的只读路由提供：`GET /dsh-deepseek-web/api/target?sessionId=…` →
+工作区表由宿主半的只读路由提供 —— 这条路由**先过 DSH 宿主准入**（`connection.requestRejection`：
+Host/Origin 围栏 + 浏览器登录态），未登录回 401、来源不受信任回 403，和官方 `/api` 同一道门
+（`webServer` 本身不做鉴权，路由归属者必须自己过一遍）。
+`GET /dsh-deepseek-web/api/target?sessionId=…` →
 `{ workspaces: [{ id, title, path }], defaultId }`，其中 `defaultId` 是 workspaceRegistry 里
 包含该会话的工作区（会话不属于任何工作区时退到最近更新的那个）。客户端只把选中的 `id` 拼进
 导入请求的 `?workspaceId=`，不做任何工作区写操作。

@@ -74,9 +74,51 @@ function end(res, status, body, head) {
   json(res, status, body)
 }
 
+/**
+ * DSH 宿主准入：Host/Origin 围栏 + 浏览器登录态。
+ *
+ * 为什么必须自己过一遍：我们这条路由直接挂在 `webServer` 上，而 webserver 是纯路由表，
+ * **不做任何鉴权**（它自己的文档写着 "No server-wide authentication or origin policy —
+ * route owners such as dsh-client-connection enforce their own request policy"）。官方 `/api`
+ * 那条路有这层检查，绕过去就等于开了一个没有身份校验的出口：任何能打到这个端口的网页
+ * 都能读到工作区 id / 标题 / **本机路径**。
+ *
+ * 语义与 `dshmarket`、`dsh-openpencil` 一致：
+ *   - 返回 undefined → 已准入
+ *   - 返回 401 → 需要先登录 DSH（没有/过期的 DSH Cookie）
+ *   - 返回 403 → Host/Origin 不受信任（DNS rebinding、跨站请求）
+ * 服务缺席（老宿主 / 非 Web 装配）时保持原行为；服务在但抛错时按 403 关闭（失败即拒绝）。
+ */
+function rejectionStatus(ctx, req) {
+  let connection
+  try {
+    connection = typeof ctx.get === 'function' ? ctx.get('connection') : undefined
+  } catch {
+    return undefined
+  }
+  if (!connection || typeof connection.requestRejection !== 'function') return undefined
+  try {
+    const status = connection.requestRejection(req)
+    return typeof status === 'number' ? status : undefined
+  } catch {
+    return 403
+  }
+}
+
 export function apply(ctx) {
   const handleTarget = (req, res) => {
     const method = (req.method || 'GET').toUpperCase()
+
+    // 先过宿主准入，再谈路由语义：未准入的请求连「方法不对」都不该告诉它。
+    const rejected = rejectionStatus(ctx, req)
+    if (rejected !== undefined) {
+      end(res, rejected, {
+        ok: false,
+        reason: rejected === 401 ? 'unauthenticated' : 'untrusted-origin',
+      }, method === 'HEAD')
+      return
+    }
+
     if (method !== 'GET' && method !== 'HEAD') {
       res.writeHead(405, { allow: 'GET, HEAD', 'cache-control': 'no-store' })
       res.end()
