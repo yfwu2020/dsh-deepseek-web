@@ -1,0 +1,37 @@
+name: diagnose
+
+# 临时诊断：把 OIDC 交换与发布授权细节打到日志里，用完即删。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          registry-url: 'https://registry.npmjs.org'
+      - name: 版本与 OIDC 环境
+        run: |
+          npm install -g npm@latest >/dev/null 2>&1
+          echo "npm=$(npm -v) node=$(node -v)"
+          echo "ID_TOKEN_URL=${ACTIONS_ID_TOKEN_REQUEST_URL:+present}"
+          echo "pkg=$(node -p "require('./package.json').name + '@' + require('./package.json').version")"
+          test -n "$PATH" && echo "registry=$(npm config get registry)"
+      - run: npm ci --no-audit --no-fund && npm run build
+      - name: 详细发布（不因失败中断，为的是拿到完整日志）
+        run: |
+          set +e
+          npm publish --access public --provenance --loglevel=silly > /tmp/pub.log 2>&1
+          echo "exit=$?"
+          echo "=== 关键行 ==="
+          grep -iE "oidc|token|trust|auth|403|404|stage|PUT |npm error" /tmp/pub.log | tail -40
+          echo "=== debug log 尾部 ==="
+          tail -40 "$HOME"/.npm/_logs/*-debug-0.log 2>/dev/null
+          exit 0
